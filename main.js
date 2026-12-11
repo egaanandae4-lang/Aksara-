@@ -1,5 +1,132 @@
-console.log
+    console.log
 
+
+// KONFIGURASI SUPABASE
+const SUPABASE_URL = "ISI_PROJECT_URL";
+const SUPABASE_KEY = "ISI_ANON_PUBLIC_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// ELEMEN LOGIN
+const loginModal = document.getElementById("loginModal");
+const btnLogin = document.getElementById("btnLogin");
+const closeLogin = document.getElementById("closeLogin");
+const authForm = document.getElementById("authForm");
+const switchAuth = document.getElementById("switchAuth");
+const authMessage = document.getElementById("authMessage");
+const logoutBtn = document.getElementById("logoutBtn");
+
+let isRegister = false;
+
+// BUKA LOGIN
+btnLogin.onclick = () => {
+  loginModal.style.display = "flex";
+};
+
+// TUTUP LOGIN
+closeLogin.onclick = () => {
+  loginModal.style.display = "none";
+};
+
+// GANTI LOGIN / DAFTAR
+switchAuth.onclick = () => {
+  isRegister = !isRegister;
+
+  document.getElementById("formTitle").textContent =
+    isRegister ? "Buat Akun Aksara" : "Selamat Datang di Aksara";
+
+  document.getElementById("submitAuth").textContent =
+    isRegister ? "Daftar" : "Login";
+
+  switchAuth.textContent =
+    isRegister
+      ? "Sudah punya akun? Login"
+      : "Belum punya akun? Daftar";
+
+  authMessage.textContent = "";
+};
+
+// LOGIN DAN DAFTAR
+authForm.onsubmit = async (event) => {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  authMessage.textContent = "Memproses...";
+
+  try {
+    let result;
+
+    if (isRegister) {
+      result = await supabaseClient.auth.signUp({
+        email,
+        password
+      });
+    } else {
+      result = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+    }
+
+    if (result.error) throw result.error;
+
+    if (isRegister && !result.data.session) {
+      authMessage.textContent =
+        "Pendaftaran berhasil. Silakan verifikasi email kamu.";
+      return;
+    }
+
+    authMessage.textContent =
+      isRegister ? "Akun berhasil dibuat!" : "Login berhasil!";
+
+    await updateLoginStatus();
+
+  } catch (error) {
+    authMessage.textContent = error.message;
+  }
+};
+
+// STATUS AKUN
+async function updateLoginStatus() {
+  const { data } = await supabaseClient.auth.getUser();
+  const user = data.user;
+
+  if (user) {
+    btnLogin.textContent = "👤 " + user.email;
+    logoutBtn.style.display = "block";
+    authForm.style.display = "none";
+    switchAuth.style.display = "none";
+  } else {
+    btnLogin.textContent = "Login / Daftar";
+    logoutBtn.style.display = "none";
+    authForm.style.display = "block";
+    switchAuth.style.display = "block";
+  }
+}
+
+// LOGOUT
+logoutBtn.onclick = async () => {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    authMessage.textContent = error.message;
+    return;
+  }
+
+  authMessage.textContent = "Kamu berhasil logout.";
+  await updateLoginStatus();
+};
+
+// CEK LOGIN SAAT WEBSITE DIBUKA
+updateLoginStatus();
+
+ 
+ 
   
 // ===========================================
 // BAGIAN 1: KONFIGURASI DAN INICIALISASI WAKTU SHOLAT

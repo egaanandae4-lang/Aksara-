@@ -16,6 +16,54 @@
     <script async src="https://cse.google.com/cse.js?cx=94e8fa0762f794b19"></script>
 </head>
 <body>
+
+
+<!-- MENU LOGIN AKSARA -->
+<button id="btnLogin" class="login-menu">
+  <i class="fas fa-user"></i>
+  Login / Daftar
+</button>
+
+<!-- POPUP LOGIN -->
+<div id="loginModal" class="login-modal">
+  <div class="login-box">
+    <button id="closeLogin" class="close-login">&times;</button>
+
+    <h2 id="formTitle">Selamat Datang di Aksara</h2>
+    <p>Masuk untuk menyimpan perjalanan ibadahmu.</p>
+
+    <form id="authForm">
+      <input
+        type="email"
+        id="email"
+        placeholder="Masukkan email"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Masukkan password"
+        minlength="6"
+        required
+      >
+
+      <button type="submit" id="submitAuth">Login</button>
+    </form>
+
+    <p id="authMessage"></p>
+
+    <button id="switchAuth" class="switch-auth">
+      Belum punya akun? Daftar
+    </button>
+
+    <button id="logoutBtn" style="display:none">
+      Logout
+    </button>
+  </div>
+</div>
+
+
     <div class="theme-toggle">
         <button onclick="toggleTheme()"><i class="fas fa-moon"></i> Dark Mode</button>
     </div>

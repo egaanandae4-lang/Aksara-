@@ -702,4 +702,87 @@ body {
                 padding: 5px;
             }
         }
-        
+
+/* MENU LOGIN */
+.login-menu {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.login-menu:hover {
+  background: #2563eb;
+  color: white;
+}
+
+/* POPUP */
+.login-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.login-box {
+  background: white;
+  color: #222;
+  width: 100%;
+  max-width: 380px;
+  padding: 25px;
+  border-radius: 15px;
+  position: relative;
+}
+
+.login-box h2 {
+  margin-bottom: 10px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.login-box button {
+  cursor: pointer;
+}
+
+#submitAuth,
+#logoutBtn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  margin-top: 10px;
+}
+
+.switch-auth {
+  border: none;
+  background: none;
+  color: #2563eb;
+  margin-top: 15px;
+}
+
+.close-login {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  border: none;
+  background: none;
+  font-size: 25px;
+}
